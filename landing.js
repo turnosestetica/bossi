@@ -65,8 +65,8 @@
        2. Fechas y horarios
        ========================================================= */
 
-    const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-    const DAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+    const MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     const MONTH_NAMES = {
         enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5,
         julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9,
@@ -99,7 +99,7 @@
     function formatDateLabel(value) {
         const date = parseDateValue(value);
         if (!date) return String(value || '');
-        return `${DAYS[date.getDay()]} ${date.getDate()} ${MONTHS[date.getMonth()]}`;
+        return `${DAYS[date.getDay()]} ${date.getDate()} de ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
     }
 
     function formatTimeLabel(value) {
@@ -1226,6 +1226,7 @@
 
         /* ---------- Estado inicial ---------- */
 
+        loadAvailability(); // Precarga la agenda mientras el usuario completa el cuestionario
         renderQuiz();
 
         if (!startButton) {
