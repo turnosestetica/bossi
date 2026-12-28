@@ -1053,6 +1053,11 @@ body {
     border-radius: var(--border-radius);
 }
 
+.date-grid {
+    grid-template-columns: 1fr;
+    max-height: none;
+}
+
 .date-option, .time-option {
     display: flex;
     align-items: center;
