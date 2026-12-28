@@ -84,7 +84,7 @@
         if (match) return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
 
         // Formato de la agenda: "Miércoles 18 de Noviembre 2026"
-        match = raw.match(/(\d{1,2})\s+de\s+([a-záéíóúñ]+)(?:\s+de\s+(\d{4}))?/i);
+        match = raw.match(/(\d{1,2})\s+de\s+([a-záéíóúñ]+)(?:\s+(?:de\s+)?(\d{4}))?/i);
         if (match) {
             const month = MONTH_NAMES[match[2].toLowerCase()];
             if (month !== undefined) {
