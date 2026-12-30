@@ -39,8 +39,6 @@
 
     const AVAILABILITY_URL = WEBHOOKS.availability ||
         'https://script.google.com/macros/s/AKfycby5o5wpGUPsaC3IhZgGlV-em6iBWKZCItsvqdkkNRM5xXNd_JtnvYVz3OYdTocn99MlQg/exec?fechasdisponibles=1';
-    const VALIDATION_URL = WEBHOOKS.whatsappValidation ||
-        'https://sswebhookss.odontolab.co/webhook/02eb0643-1b9d-4866-87a7-f892d6a945ea';
     const SUBMISSION_URL = WEBHOOKS.formSubmission ||
         'https://sswebhookss.odontolab.co/webhook/0dc8f34f-0992-419f-a841-b3782f2556a5';
     const PAYMENT_URL = 'https://sswebhookss.odontolab.co/webhook/c0cb515e-caf1-424f-b67c-84c022d90eae';
@@ -896,58 +894,19 @@
             el.status.className = 'button-status-message' + (kind ? ' ' + kind : '');
         }
 
-        async function validateWhatsapp() {
+        function validateWhatsapp() {
             if (!el.whatsapp) return;
 
             const digits = normalizePhone(el.whatsapp.value);
-            const token = ++state.validationToken;
-            state.whatsappVerified = false;
-            updateFinishState();
-
+            state.validationToken++;
             if (digits.length < 10 || digits.length > 15) {
+                state.whatsappVerified = false;
                 setWhatsappMessage('Ingresá el número completo con código de área (10 a 15 dígitos).', 'error');
-                return;
+            } else {
+                state.whatsappVerified = true;
+                setWhatsappMessage('WhatsApp verificado ✓', 'success');
             }
-
-            setWhatsappMessage('Verificando número...', '');
-
-            const controller = new AbortController();
-            const timeout = setTimeout(function () { controller.abort(); }, 12000);
-
-            try {
-                const response = await fetch(VALIDATION_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    signal: controller.signal,
-                    body: JSON.stringify({
-                        whatsapp_check: digits,
-                        action: 'validate_whatsapp',
-                        origen: 'Landing Dra. Constanza Bossi',
-                        landingUrl: window.location.href,
-                        respuestas: buildAnswersText(),
-                        respuestas_detalladas: buildAnswersMap()
-                    })
-                });
-
-                if (token !== state.validationToken) return;
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-
-                const data = await response.json();
-
-                if (data && data.exists === true) {
-                    state.whatsappVerified = true;
-                    setWhatsappMessage('WhatsApp verificado ✓', 'success');
-                } else {
-                    setWhatsappMessage('Este número no tiene WhatsApp activo. Revisalo e intentá de nuevo.', 'error');
-                }
-            } catch (error) {
-                if (token !== state.validationToken) return;
-                console.warn('No pudimos verificar el WhatsApp:', error);
-                setWhatsappMessage('No pudimos verificar el número. Revisá tu conexión y volvé a intentar.', 'error');
-            } finally {
-                clearTimeout(timeout);
-                if (token === state.validationToken) updateFinishState();
-            }
+            updateFinishState();
         }
 
         /* ---------- Datos del lead ---------- */
